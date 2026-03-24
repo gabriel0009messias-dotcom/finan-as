@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f766e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Sistema Financeiro de Parcelas</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="authShell" class="auth-shell">
+        <section class="auth-panel">
+            <div class="auth-copy">
+                <p class="eyebrow">Controle de cartao</p>
+                <h1>Entre para salvar suas compras</h1>
+                <p class="hero-text">
+                    Crie seu cadastro para guardar suas parcelas neste aparelho e continuar usando no celular.
+                </p>
+                <p id="authStatus" class="auth-status">
+                    Seus dados ficam vinculados ao usuario que voce criar neste navegador.
+                </p>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-tabs" role="tablist" aria-label="Entrar ou cadastrar">
+                    <button id="showLogin" type="button" class="auth-tab active">Entrar</button>
+                    <button id="showRegister" type="button" class="auth-tab">Cadastrar</button>
+                </div>
+
+                <form id="loginForm" class="expense-form">
+                    <div class="field-group">
+                        <label for="loginEmail">Seu e-mail</label>
+                        <input type="email" id="loginEmail" placeholder="voce@email.com" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="loginPassword">Senha</label>
+                        <input type="password" id="loginPassword" minlength="4" placeholder="Sua senha" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </form>
+
+                <form id="registerForm" class="expense-form" hidden>
+                    <div class="field-group">
+                        <label for="registerName">Seu nome</label>
+                        <input type="text" id="registerName" placeholder="Ex: Gisele" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="registerEmail">Seu e-mail</label>
+                        <input type="email" id="registerEmail" placeholder="voce@email.com" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="registerPassword">Crie uma senha</label>
+                        <input type="password" id="registerPassword" minlength="4" placeholder="Minimo de 4 caracteres" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Criar cadastro</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div id="appShell" class="page-shell" hidden>
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Controle de cartao</p>
+                <h1>Sistema financeiro GR</h1>
+                <p class="hero-text">
+                    Cadastre compras, acompanhe parcelas e leve esse controle no celular.
+                </p>
+            </div>
+            <div class="hero-highlight">
+                <span>Resumo rapido</span>
+                <strong id="heroProgress">0 compras cadastradas</strong>
+                <p id="storageStatus">Seu controle fica salvo neste navegador.</p>
+                <div class="session-box">
+                    <strong id="currentUserLabel">Sem usuario</strong>
+                    <button id="logoutButton" type="button" class="btn btn-secondary">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="panel form-panel">
+                <div class="section-heading">
+                    <p class="section-tag">Nova compra</p>
+                    <h2>Adicionar gasto do cartao</h2>
+                </div>
+
+                <form id="expenseForm" class="expense-form">
+                    <div class="field-group">
+                        <label for="description">O que voce comprou</label>
+                        <input type="text" id="description" placeholder="Ex: Celular novo" required>
+                    </div>
+
+                    <div class="grid-two">
+                        <div class="field-group">
+                            <label for="amount">Valor total da compra</label>
+                            <input type="number" id="amount" min="0.01" step="0.01" placeholder="0,00" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="installments">Quantas vezes dividiu</label>
+                            <input type="number" id="installments" min="1" max="36" value="1" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-two">
+                        <div class="field-group">
+                            <label for="firstPaymentDate">Data da primeira parcela</label>
+                            <input type="date" id="firstPaymentDate" required>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="paidInstallments">Parcelas ja pagas</label>
+                            <input type="number" id="paidInstallments" min="0" value="0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Salvar compra</button>
+                </form>
+
+                <div class="utility-panel">
+                    <div>
+                        <p class="section-tag">Celular e backup</p>
+                        <h3>Leve seus dados com seguranca</h3>
+                        <p class="utility-text">
+                            Exporte um backup para abrir no celular e importe quando precisar restaurar suas compras.
+                        </p>
+                    </div>
+
+                    <div class="utility-actions">
+                        <button id="exportData" type="button" class="btn btn-secondary">Exportar backup</button>
+                        <button id="importData" type="button" class="btn btn-ghost">Importar backup</button>
+                        <button id="installApp" type="button" class="btn btn-primary" hidden>Instalar no celular</button>
+                    </div>
+
+                    <p id="backupStatus" class="utility-note">
+                        Dica: se abrir em outro aparelho, importe o arquivo de backup para continuar de onde parou.
+                    </p>
+                    <input id="importFile" type="file" accept="application/json" hidden>
+                </div>
+            </section>
+
+            <section class="summary-grid">
+                <article class="summary-card">
+                    <span>Total em aberto</span>
+                    <strong id="totalPending">R$ 0,00</strong>
+                </article>
+                <article class="summary-card accent">
+                    <span>Total pago</span>
+                    <strong id="totalPaid">R$ 0,00</strong>
+                </article>
+                <article class="summary-card">
+                    <span>Total de parcelas</span>
+                    <strong id="totalInstallments">0</strong>
+                </article>
+                <article class="summary-card accent-soft">
+                    <span>Compras cadastradas</span>
+                    <strong id="totalPurchases">0</strong>
+                </article>
+            </section>
+
+            <section class="panel list-panel">
+                <div class="section-heading section-heading-row">
+                    <div>
+                        <p class="section-tag">Parcelas</p>
+                        <h2>Suas compras parceladas</h2>
+                    </div>
+                    <p id="listHint" class="list-hint">Nenhuma compra cadastrada</p>
+                </div>
+
+                <div id="installmentsList" class="cards-list">
+                    <div class="empty-state">
+                        <h3>Nenhuma parcela cadastrada ainda</h3>
+                        <p>Adicione sua primeira compra para comecar a acompanhar os pagamentos.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="editModal" class="modal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <p class="section-tag">Atualizar compra</p>
+                    <h2>Editar parcela</h2>
+                </div>
+                <button id="closeModal" class="icon-button" type="button" aria-label="Fechar">x</button>
+            </div>
+
+            <form id="editForm" class="expense-form">
+                <input type="hidden" id="editId">
+
+                <div class="field-group">
+                    <label for="editDescription">Descricao</label>
+                    <input type="text" id="editDescription" required>
+                </div>
+
+                <div class="grid-two">
+                    <div class="field-group">
+                        <label for="editAmount">Valor total</label>
+                        <input type="number" id="editAmount" min="0.01" step="0.01" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="editInstallments">Quantidade de parcelas</label>
+                        <input type="number" id="editInstallments" min="1" max="36" required>
+                    </div>
+                </div>
+
+                <div class="grid-two">
+                    <div class="field-group">
+                        <label for="editFirstPaymentDate">Primeira parcela</label>
+                        <input type="date" id="editFirstPaymentDate" required>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="editPaidInstallments">Parcelas pagas</label>
+                        <input type="number" id="editPaidInstallments" min="0" required>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelEdit" class="btn btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Atualizar compra</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

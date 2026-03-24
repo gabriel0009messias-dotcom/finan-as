@@ -1,0 +1,18 @@
+{
+  "name": "Sistema Financeiro GR",
+  "short_name": "Financeiro GR",
+  "description": "Controle de compras parceladas com salvamento local e backup.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ee",
+  "theme_color": "#0f766e",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
